@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center">
+    <h1 class="display-4">BIENVENIDO A SU BIBLIOTECA DE CONFIANZA 👋</h1>
+    <p>Gestione libros, reservas y préstamos de una manera sencilla.</p>
+
+    <div class="mt-4">
+        <a class="btn btn-primary btn-lg" asp-controller="Books" asp-action="Index">Libros</a>
+        <a class="btn btn-success btn-lg" asp-controller="Reservations" asp-action="Index">Reservas</a>
+        <a class="btn btn-warning btn-lg" asp-controller="Loans" asp-action="Index">Préstamos</a>
+    </div>
+</div>

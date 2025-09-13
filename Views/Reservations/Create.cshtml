@@ -1,0 +1,38 @@
+@model BibliotecaApp.Models.Reservation
+
+@{
+    ViewData["Title"] = "Crear Reserva";
+}
+
+<h1>Crear Reserva</h1>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label asp-for="BookId" class="control-label"></label>
+        @Html.DropDownListFor(
+            model => model.BookId,
+            ViewBag.Books as SelectList,
+            "Seleccione un libro",
+            new { @class = "form-control" }
+        )
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="UserName" class="control-label"></label>
+        <input asp-for="UserName" class="form-control" />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ReservationDate" class="control-label"></label>
+        <input asp-for="ReservationDate" class="form-control" />
+        <span asp-validation-for="ReservationDate" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+
+<div>
+    <a asp-action="Index">Volver a la lista</a>
+</div>

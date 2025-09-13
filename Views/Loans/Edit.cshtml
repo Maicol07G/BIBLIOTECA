@@ -1,0 +1,40 @@
+@model BibliotecaApp.Models.Loan
+
+@{
+    ViewData["Title"] = "Editar Préstamo";
+}
+
+<h1>Editar Préstamo</h1>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="BookId" class="control-label">Libro</label>
+        <select asp-for="BookId" class="form-control" asp-items="ViewBag.BookId">
+            <option value="">-- Seleccione un libro --</option>
+        </select>
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="UserName" class="control-label">Usuario</label>
+        <input asp-for="UserName" class="form-control" />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="LoanDate" class="control-label">Fecha de Préstamo</label>
+        <input asp-for="LoanDate" type="date" class="form-control" />
+        <span asp-validation-for="LoanDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ReturnDate" class="control-label">Fecha de Devolución</label>
+        <input asp-for="ReturnDate" type="date" class="form-control" />
+        <span asp-validation-for="ReturnDate" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>

@@ -1,0 +1,11 @@
+﻿@{
+    ViewData["Title"] = "Error";
+}
+
+<h1 class="text-danger">Error</h1>
+<h2 class="text-danger">Ha ocurrido un error mientras se procesaba su solicitud.</h2>
+
+@if (ViewData["ErrorMessage"] != null)
+{
+<p>@ViewData["ErrorMessage"]</p>
+}

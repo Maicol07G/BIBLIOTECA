@@ -1,0 +1,44 @@
+@model BibliotecaApp.Models.Loan
+
+@{
+    ViewData["Title"] = "Nuevo Préstamo";
+}
+
+<h1>Nuevo Préstamo</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group mb-3">
+        <label asp-for="BookId" class="form-label">Libro</label>
+        <select asp-for="BookId" class="form-control" asp-items="(IEnumerable<SelectListItem>)ViewBag.BookId">
+            <option value="">-- Seleccione un libro --</option>
+        </select>
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="UserName" class="form-label">Usuario</label>
+        <input asp-for="UserName" class="form-control" />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="LoanDate" class="form-label">Fecha de Préstamo</label>
+        <input asp-for="LoanDate" type="datetime-local" class="form-control" />
+        <span asp-validation-for="LoanDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="ReturnDate" class="form-label">Fecha de Devolución (opcional)</label>
+        <input asp-for="ReturnDate" type="datetime-local" class="form-control" />
+        <span asp-validation-for="ReturnDate" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
